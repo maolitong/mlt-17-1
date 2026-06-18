@@ -1,0 +1,165 @@
+export const CAR_TYPES = {
+    SPEED: 'speed',
+    ACCELERATION: 'acceleration',
+    DRIFT: 'drift',
+    BALANCED: 'balanced',
+    HEAVY: 'heavy'
+};
+
+export const CAR_DEFAULTS = {
+    maxSpeed: 280,
+    acceleration: 200,
+    brakeForce: 350,
+    turnSpeed: 2.8,
+    turnSpeedAtMaxSpeed: 0.6,
+    grip: 0.9,
+    driftGrip: 0.5,
+    driftThreshold: 0.4,
+    mass: 1,
+    friction: 0.98,
+    offTrackFriction: 0.85,
+    nitroBoost: 1.8,
+    nitroDuration: 2000,
+    nitroRechargeRate: 0.15,
+    maxNitro: 100,
+    width: 24,
+    length: 40,
+    color: '#e94560',
+    type: CAR_TYPES.BALANCED
+};
+
+export const CARS_DATA = [
+    {
+        id: 'speeder',
+        name: '疾风号',
+        description: '极速赛车，最高速度惊人，但加速和操控一般',
+        color: '#00c8ff',
+        maxSpeed: 340,
+        acceleration: 160,
+        brakeForce: 320,
+        turnSpeed: 2.2,
+        turnSpeedAtMaxSpeed: 0.4,
+        grip: 0.85,
+        driftGrip: 0.45,
+        driftThreshold: 0.35,
+        mass: 0.9,
+        friction: 0.985,
+        width: 22,
+        length: 44,
+        type: CAR_TYPES.SPEED,
+        stats: { speed: 95, acceleration: 60, handling: 70, grip: 75 }
+    },
+    {
+        id: 'accelerator',
+        name: '雷霆',
+        description: '加速怪兽，起步迅猛，但极速稍低',
+        color: '#ffaa00',
+        maxSpeed: 290,
+        acceleration: 280,
+        brakeForce: 400,
+        turnSpeed: 2.6,
+        turnSpeedAtMaxSpeed: 0.55,
+        grip: 0.88,
+        driftGrip: 0.48,
+        driftThreshold: 0.4,
+        mass: 1.0,
+        friction: 0.98,
+        width: 24,
+        length: 40,
+        type: CAR_TYPES.ACCELERATION,
+        stats: { speed: 75, acceleration: 95, handling: 80, grip: 80 }
+    },
+    {
+        id: 'drifter',
+        name: '魅影',
+        description: '漂移之王，操控灵活，擅长弯道',
+        color: '#ff00ff',
+        maxSpeed: 270,
+        acceleration: 220,
+        brakeForce: 380,
+        turnSpeed: 3.5,
+        turnSpeedAtMaxSpeed: 0.9,
+        grip: 0.75,
+        driftGrip: 0.6,
+        driftThreshold: 0.25,
+        mass: 0.85,
+        friction: 0.975,
+        width: 26,
+        length: 38,
+        type: CAR_TYPES.DRIFT,
+        stats: { speed: 65, acceleration: 75, handling: 98, grip: 60 }
+    },
+    {
+        id: 'balanced',
+        name: '均衡者',
+        description: '全能型赛车，各项性能均衡',
+        color: '#00ff88',
+        maxSpeed: 300,
+        acceleration: 210,
+        brakeForce: 360,
+        turnSpeed: 2.8,
+        turnSpeedAtMaxSpeed: 0.65,
+        grip: 0.9,
+        driftGrip: 0.52,
+        driftThreshold: 0.4,
+        mass: 1.0,
+        friction: 0.98,
+        width: 24,
+        length: 40,
+        type: CAR_TYPES.BALANCED,
+        stats: { speed: 80, acceleration: 80, handling: 80, grip: 85 }
+    },
+    {
+        id: 'tank',
+        name: '巨无霸',
+        description: '重型赛车，抓地力极强，抗撞击',
+        color: '#888888',
+        maxSpeed: 250,
+        acceleration: 150,
+        brakeForce: 420,
+        turnSpeed: 2.0,
+        turnSpeedAtMaxSpeed: 0.5,
+        grip: 0.98,
+        driftGrip: 0.4,
+        driftThreshold: 0.6,
+        mass: 1.4,
+        friction: 0.985,
+        width: 28,
+        length: 42,
+        type: CAR_TYPES.HEAVY,
+        stats: { speed: 55, acceleration: 55, handling: 65, grip: 100 }
+    },
+    {
+        id: 'phantom',
+        name: '幻影',
+        description: '神秘赛车，拥有最佳氮气系统',
+        color: '#e94560',
+        maxSpeed: 310,
+        acceleration: 230,
+        brakeForce: 370,
+        turnSpeed: 2.7,
+        turnSpeedAtMaxSpeed: 0.6,
+        grip: 0.88,
+        driftGrip: 0.5,
+        driftThreshold: 0.38,
+        mass: 0.95,
+        friction: 0.98,
+        nitroBoost: 2.0,
+        nitroDuration: 2500,
+        nitroRechargeRate: 0.2,
+        maxNitro: 120,
+        width: 24,
+        length: 42,
+        type: CAR_TYPES.SPEED,
+        stats: { speed: 85, acceleration: 85, handling: 78, grip: 80 }
+    }
+];
+
+export function getCarData(carId) {
+    const car = CARS_DATA.find(c => c.id === carId);
+    if (!car) {
+        console.warn(`Car ${carId} not found, using default`);
+        return { ...CAR_DEFAULTS, id: 'default', name: 'Default', stats: { speed: 70, acceleration: 70, handling: 70, grip: 70 } };
+    }
+    return { ...CAR_DEFAULTS, ...car };
+}

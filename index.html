@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D 俯视竞速赛车 - Racing Prototype</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="game-canvas" width="1200" height="800"></canvas>
+        
+        <div id="main-menu" class="overlay">
+            <h1>🏁 极速竞速</h1>
+            <div class="menu-buttons">
+                <button id="btn-quick-race">快速竞赛</button>
+                <button id="btn-time-trial">计时赛</button>
+                <button id="btn-championship">锦标赛</button>
+                <button id="btn-editor">赛道编辑器</button>
+            </div>
+            <p class="footer-tip">方向键 / WASD 控制车辆 · 空格使用氮气</p>
+        </div>
+
+        <div id="car-select" class="overlay hidden">
+            <h2>选择车辆</h2>
+            <div id="car-list" class="car-grid"></div>
+            <div class="menu-buttons">
+                <button id="btn-car-back">返回</button>
+                <button id="btn-car-confirm">确认选择</button>
+            </div>
+        </div>
+
+        <div id="track-select" class="overlay hidden">
+            <h2>选择赛道</h2>
+            <div id="track-list" class="track-grid"></div>
+            <div class="menu-buttons">
+                <button id="btn-track-back">返回</button>
+                <button id="btn-track-confirm">开始比赛</button>
+            </div>
+        </div>
+
+        <div id="hud" class="hidden">
+            <div class="hud-top-left">
+                <div class="hud-item">
+                    <span class="label">速度</span>
+                    <span id="hud-speed" class="value">0</span>
+                    <span class="unit">km/h</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">圈数</span>
+                    <span id="hud-lap" class="value">1/3</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">排名</span>
+                    <span id="hud-position" class="value">1st</span>
+                </div>
+            </div>
+            <div class="hud-top-right">
+                <div class="hud-item">
+                    <span class="label">当前圈</span>
+                    <span id="hud-lap-time" class="value">00:00.000</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">最佳圈</span>
+                    <span id="hud-best-lap" class="value">--:--.---</span>
+                </div>
+                <div class="hud-item">
+                    <span class="label">总时间</span>
+                    <span id="hud-total-time" class="value">00:00.000</span>
+                </div>
+            </div>
+            <div class="hud-bottom-center">
+                <div class="nitro-bar">
+                    <div class="nitro-label">氮气</div>
+                    <div class="nitro-fill-container">
+                        <div id="nitro-fill" class="nitro-fill"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="hud-minimap">
+                <canvas id="minimap-canvas" width="150" height="150"></canvas>
+            </div>
+        </div>
+
+        <div id="countdown" class="overlay hidden countdown">
+            <span id="countdown-text">3</span>
+        </div>
+
+        <div id="results" class="overlay hidden">
+            <h2>比赛结束</h2>
+            <div id="results-table" class="results-table"></div>
+            <div class="menu-buttons">
+                <button id="btn-results-retry">重新挑战</button>
+                <button id="btn-results-menu">返回菜单</button>
+            </div>
+        </div>
+
+        <div id="editor-ui" class="hidden">
+            <div class="editor-panel">
+                <h3>赛道编辑器</h3>
+                <div class="editor-tools">
+                    <button id="editor-add-waypoint" class="active">添加路点</button>
+                    <button id="editor-move-waypoint">移动路点</button>
+                    <button id="editor-delete-waypoint">删除路点</button>
+                </div>
+                <div class="editor-tools">
+                    <label>道具类型：</label>
+                    <select id="editor-powerup-type">
+                        <option value="speedboost">加速带</option>
+                        <option value="nitro">氮气罐</option>
+                        <option value="obstacle">障碍</option>
+                    </select>
+                    <button id="editor-place-powerup">放置道具</button>
+                </div>
+                <div class="editor-tools">
+                    <label>赛道宽度：</label>
+                    <input type="range" id="editor-track-width" min="40" max="200" value="80">
+                    <span id="editor-width-value">80</span>
+                </div>
+                <div class="editor-tools">
+                    <button id="editor-save">导出 JSON</button>
+                    <button id="editor-load">导入 JSON</button>
+                    <button id="editor-clear">清空</button>
+                </div>
+                <div class="editor-tools">
+                    <button id="editor-test">测试赛道</button>
+                    <button id="editor-back">返回菜单</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="pause-menu" class="overlay hidden">
+            <h2>已暂停</h2>
+            <div class="menu-buttons">
+                <button id="btn-resume">继续游戏</button>
+                <button id="btn-quit">退出比赛</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
